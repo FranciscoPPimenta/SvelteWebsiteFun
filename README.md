@@ -1,5 +1,3 @@
-# I love you puppy girl~
-
 
 # Website For Fun
 
