@@ -3,6 +3,42 @@
     import './mobile_main.css';
     let { data }: { data: any } = $props();
 
+    
+    let youngestGame = $derived(
+        data.games?.length
+            ? data.games.reduce((youngest: any, game: any) => {
+                return new Date(game.updated_date) > new Date(youngest.updated_date)
+                    ? game
+                    : youngest;
+            })
+            : null
+    );
+
+    let youngestGameName = $derived(youngestGame?.name ?? 'No games found');
+
+    let timeSinceUpdate = $derived.by(() => {
+    if (!youngestGame?.updated_date) return 'Unknown';
+
+        const updated = new Date(youngestGame.updated_date);
+        const now = new Date();
+
+        const diff = now.getTime() - updated.getTime();
+
+        const minutes = Math.floor(diff / (1000 * 60));
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+        if (minutes < 1) return 'Just now';
+        if (minutes < 60) return `${minutes} minutes ago`;
+        if (hours < 24) return `${hours} hours ago`;
+        if (days < 30) return `${days} days ago`;
+
+        const months = Math.floor(days / 30);
+        if (months < 12) return `${months} months ago`;
+
+        const years = Math.floor(days / 365);
+        return `${years} years ago`;
+    });
 
 </script>
 <div class="container-fluid">
@@ -55,26 +91,27 @@
             </div>
         </div>
         <div class="col">
-            <div class="card h-100">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-            </div>
-            <div class="card-footer">
-                <small class="text-body-secondary">Last updated 3 mins ago</small>
-            </div>
+            <div class="card mb-3" style="max-width: 540px;">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                    <img src="..." class="img-fluid rounded-start" alt="...">
+                    </div>
+                    <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                        <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                    </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="col">
             <div class="card h-100">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-            </div>
-            <div class="card-footer">
-                <small class="text-body-secondary">Last updated 3 mins ago</small>
+            <img src="{youngestGame.main_image}" class="card-img-top w-100 img_car" alt="...">
+            <div class="card-img-overlay">
+                <h5 class="card-title">{youngestGameName}</h5>
+                <small class="text-body-secondary">Last updated {timeSinceUpdate}</small>
             </div>
             </div>
         </div>
