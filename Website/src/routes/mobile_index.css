@@ -1,0 +1,58 @@
+*{
+    padding:0;
+    margin:0;
+}
+
+@media (max-width: 768px) {
+    h1{
+        font-size: 32px;
+    }
+    p{
+        font-size: 14px;
+    }
+    .centered{
+        display:flex;
+        justify-content:center;
+        align-items: center;
+        flex-direction: column;
+        height:100vh;
+        background:url("/imgs/wallpapersden.com_epic-wuthering-waves-gaming_1920x1080.jpg");
+        background-repeat: no-repeat;
+        background-position: 75% center;
+        background-size:cover;
+    }
+
+    h1{
+        color: #000000;
+    }
+    p{
+        color: #D1D5DB;
+    }
+
+    .button{
+        padding: 16px 52px;
+        font-weight: 950;
+        letter-spacing:4px;
+        text-transform: uppercase;
+        background: transparent;
+        border: 8px solid;
+        cursor:pointer;
+        outline: none;
+        transition: 
+            background 0.3s ease,
+            box-shadow 0.3s ease,
+            transform 0.3s ease,
+            letter-spacing 0.3s ease;
+        clip-path: polygon(12px 0%, 100% 0%,calc(100% - 12px) 100%, 0% 100%);
+        color: #D1D5DB;
+        border-color: #D1D5DB;
+        box-shadow:
+            0 0 8px #D1D5DB,
+            inset 0 0 8px #D1D5DB;
+    }
+
+    .forward{
+        text-decoration:none;
+        color: #D1D5DB;
+    }
+}
