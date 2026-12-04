@@ -58,7 +58,7 @@
                     {#each data.games as game,index}
                         <div class="carousel-item {index === 0 ? 'active' : ''} carouselItems">
                             <img src="{game.main_image}" class="d-block w-100 carouselImgs" alt="">
-                            <div class="carousel-caption d-none d-md-block">
+                            <div class="carousel-caption d-none d-sm-block">
                                 <h5>{game.name}</h5>
                             </div>
                         </div>
@@ -79,41 +79,58 @@
     </div>
     <div class="row row-cols-1 row-cols-md-3 g-4">
         <div class="col">
-            <div class="card h-100">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-            <div class="card-footer">
-                <small class="text-body-secondary">Last updated 3 mins ago</small>
-            </div>
-            </div>
-        </div>
-        <div class="col">
-            <div class="card mb-3" style="max-width: 540px;">
+            <div class="card mb-3">
                 <div class="row g-0">
                     <div class="col-md-4">
-                    <img src="..." class="img-fluid rounded-start" alt="...">
+                    <img src="{youngestGame.main_image}" class="img-fluid rounded-start img_card" alt="...">
                     </div>
                     <div class="col-md-8">
                     <div class="card-body">
                         <h5 class="card-title">Card title</h5>
                         <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                        <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                        <p class="card-text">
+                            <small class="text-body-secondary">Last updated {timeSinceUpdate}</small>
+                        </p>
                     </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col">
-            <div class="card h-100">
-            <img src="{youngestGame.main_image}" class="card-img-top w-100 img_car" alt="...">
-            <div class="card-img-overlay">
-                <h5 class="card-title">{youngestGameName}</h5>
-                <small class="text-body-secondary">Last updated {timeSinceUpdate}</small>
+            <div class="card mb-3">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                    <img src="{youngestGame.main_image}" class="img-fluid rounded-start img_card" alt="...">
+                    </div>
+                    <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                        <p class="card-text">
+                            <small class="text-body-secondary">Last updated {timeSinceUpdate}</small>
+                        </p>
+                    </div>
+                    </div>
+                </div>
             </div>
-            </div>
+        </div>
+        <div class="col">
+            <div class="card mb-3">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                    <img src="{youngestGame.main_image}" class="img-fluid rounded-start img_card" alt="...">
+                    </div>
+                    <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                        <p class="card-text">
+                            <small class="text-body-secondary">Last updated {timeSinceUpdate}</small>
+                        </p>
+                    </div>
+                    </div>
+                </div>
+            </div>  
         </div>
     </div>
 </div>
