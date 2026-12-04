@@ -77,21 +77,27 @@
             </button>
         </div>
     </div>
-    <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="row row-cols-1 row-cols-md-2 g-4">
         <div class="col">
             <div class="card mb-3">
                 <div class="row g-0">
                     <div class="col-md-4">
-                    <img src="{youngestGame.main_image}" class="img-fluid rounded-start img_card" alt="...">
+                    <img src="/imgs/pexels-talhariaz-2409566.jpg" class="img-fluid rounded-start img_card" alt="...">
                     </div>
                     <div class="col-md-8">
-                    <div class="card-body">
-                        <h5 class="card-title">Card title</h5>
-                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                        <p class="card-text">
-                            <small class="text-body-secondary">Last updated {timeSinceUpdate}</small>
-                        </p>
-                    </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Lore</h3>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <small class="text-body-secondary">
+                                    Last updated {timeSinceUpdate}
+                                </small>
+                                <button type="button" class="btn btn-outline-warning">
+                                    Go 
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -100,16 +106,21 @@
             <div class="card mb-3">
                 <div class="row g-0">
                     <div class="col-md-4">
-                    <img src="{youngestGame.main_image}" class="img-fluid rounded-start img_card" alt="...">
+                        <img src="/imgs/pexels-ian-panelo-5491026.jpg" class="img-fluid rounded-start img_card" alt="...">
                     </div>
                     <div class="col-md-8">
-                    <div class="card-body">
-                        <h5 class="card-title">Card title</h5>
-                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                        <p class="card-text">
-                            <small class="text-body-secondary">Last updated {timeSinceUpdate}</small>
-                        </p>
-                    </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Calculators</h3>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <small class="text-body-secondary">
+                                    Last updated {timeSinceUpdate}
+                                </small>
+                                <button type="button" class="btn btn-outline-info">
+                                    Go <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -118,16 +129,21 @@
             <div class="card mb-3">
                 <div class="row g-0">
                     <div class="col-md-4">
-                    <img src="{youngestGame.main_image}" class="img-fluid rounded-start img_card" alt="...">
+                        <img src="{youngestGame.main_image}" class="img-fluid rounded-start img_card" alt="...">
                     </div>
                     <div class="col-md-8">
-                    <div class="card-body">
-                        <h5 class="card-title">Card title</h5>
-                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                        <p class="card-text">
-                            <small class="text-body-secondary">Last updated {timeSinceUpdate}</small>
-                        </p>
-                    </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Newest Game</h3>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <small class="text-body-secondary">
+                                    Last updated {timeSinceUpdate}
+                                </small>
+                                <button type="button" class="btn btn-outline-success">
+                                    Go <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>  

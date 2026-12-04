@@ -25,13 +25,16 @@
 
     .img_card {
         height: 100%;
+        width: 100%;
         object-fit: cover;
         object-position: 70% 50%;
     }
 
-    .card{
-        margin-top: 20px;
+    .col-md-4{
+        max-height: 200px;
     }
 
-
+    .g-4{
+        margin-top: 0px;
+    }
 }

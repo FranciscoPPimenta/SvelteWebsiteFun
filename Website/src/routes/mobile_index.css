@@ -10,23 +10,42 @@
     p{
         font-size: 14px;
     }
-    .centered{
-        display:flex;
-        justify-content:center;
+    
+    .centered {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        justify-content: center;
         align-items: center;
         flex-direction: column;
-        height:100vh;
-        background:url("/imgs/wallpapersden.com_epic-wuthering-waves-gaming_1920x1080.jpg");
-        background-repeat: no-repeat;
-        background-position: 75% center;
-        background-size:cover;
+        height: 100vh;
     }
 
+    .centered::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("/imgs/wallpapersden.com_epic-wuthering-waves-gaming_1920x1080.jpg");
+        background-repeat: no-repeat;
+        background-position: 75% center;
+        background-size: cover;
+        opacity: 0.4;
+        z-index: -1;
+    }
+
+    h1,p{
+        text-align:center;
+        font-weight: bolder;
+    }
     h1{
-        color: #000000;
+        font-size: 32px;
     }
     p{
-        color: #D1D5DB;
+        font-size: 14px;
+    }
+
+    h1,p,.button{
+        margin: 10px;
     }
 
     .button{
