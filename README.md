@@ -1,5 +1,5 @@
-[ Introduction] (# Website For Fun) 
-	[Markdown - Link](#Website)
+[Introduction](#website-for-fun)
+
 # Website For Fun
 
 Welcome to my Website. Something I did for fun and to "un-bore" me.
