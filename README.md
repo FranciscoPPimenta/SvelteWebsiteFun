@@ -1,3 +1,9 @@
+[Introduction](#website-for-fun)
+[Games](#games)
+[Design](#design)
+[Used Languages](#used-languages)
+[Database](#database)
+[Updates](#updates)
 
 # Website For Fun
 
@@ -14,6 +20,8 @@ The website is merely to keep track of some stuff _PLUS_
 make me better at creating/designing a website.
 
 In the future I'll be also making an APP for this website.
+
+# Games
 
 For now I only have tabs for games like:
 
@@ -54,7 +62,7 @@ I'll be using on this website:
 - NODE
 - Svelte
 
-## Database
+# Database
 
 I'll be using SupaBase for the database
 
@@ -76,3 +84,5 @@ Will be used for
 # Use when (new parts to be done) are not done
 
 ❌
+
+# Updates
