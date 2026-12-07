@@ -25,10 +25,11 @@ For now I only have tabs for games like:
 - Valorant❌
 - Wuthering Waves❌
 - Forza Horizon 6❌
+- Elden Ring❌
+
 
 I'll be adding in the future:
 
-- Elden Ring❌
 - TrackMania Nations Forever❌
 - Genshin Impact❌
 - Etheria Restart❌
