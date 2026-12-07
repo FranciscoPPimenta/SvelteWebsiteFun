@@ -91,4 +91,8 @@ Will be used for
 
 Updated database to add a feature to show the next game being added.
 
+### Computer
 ![Demonstration](image.png)
+
+### Mobile
+![Demonstration](image-1.png)
