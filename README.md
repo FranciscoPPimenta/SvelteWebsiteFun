@@ -100,6 +100,6 @@ Updated database to add a feature to show the next game being added.
 
 ## V0.1.1
 
-Added a sidebar (only on desktop for now)
+Added a sidebar for the all games page(only on desktop for now)
 
 ![Sidebar](image-2.png)
