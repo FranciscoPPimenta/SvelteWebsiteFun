@@ -129,11 +129,11 @@
             <div class="card mb-3">
                 <div class="row g-0">
                     <div class="col-md-4">
-                        <img src="{youngestGame.main_image}" class="img-fluid rounded-start img_card" alt="...">
+                        <img src={youngestGame?.main_image ?? ''} class="img-fluid rounded-start img_card" alt="">
                     </div>
                     <div class="col-md-8">
                         <div class="card-body">
-                            <h3 class="card-title">Newest Game</h3>
+                            <h3 class="card-title">Newest Game - {youngestGame?.name ?? 'Unknown'} </h3>
                             <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
                             <div class="d-flex justify-content-between align-items-end">
                                 <small class="text-body-secondary">
@@ -142,6 +142,29 @@
                                 <button type="button" class="btn btn-outline-success">
                                     Go <i class="fa-solid fa-chevron-right"></i>
                                 </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>  
+        </div>
+        <div class="col">
+            <div class="card mb-3">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src={data.upcoming?.[0]?.main_image ?? ''} class="img-fluid rounded-start img_card" alt="">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h3 class="card-title">Upcoming Game - {data.upcoming?.[0]?.game_name ?? 'Unknown'}</h3>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <small class="text-body-secondary">
+                                    Last updated {timeSinceUpdate}
+                                </small>
+                                <a href="/app/upcoming_game" type="button" class="btn btn-outline-success">
+                                    Go <i class="fa-solid fa-chevron-right"></i>
+                                </a>
                             </div>
                         </div>
                     </div>

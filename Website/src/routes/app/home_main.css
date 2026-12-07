@@ -31,10 +31,10 @@
     }
 
     .col-md-4{
-        max-height: 200px;
+        max-height: 176px;
     }
 
     .g-4{
-        margin-top: 0px;
+        margin-top: -5px;
     }
 }
