@@ -9,9 +9,6 @@ export async function load() {
     throw error;
   }
 
-    console.log(game);
-
-
   return {
     game: game[0] || null,
   };
