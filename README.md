@@ -1,4 +1,4 @@
-
+[ Introduction] (# Website For Fun) 
 # Website For Fun
 
 Welcome to my Website. Something I did for fun and to "un-bore" me.
