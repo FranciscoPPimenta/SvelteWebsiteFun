@@ -86,3 +86,9 @@ Will be used for
 ❌
 
 # Updates
+
+## V0.1
+
+Updated database to add a feature to show the next game being added.
+
+![Demonstration](image.png)
