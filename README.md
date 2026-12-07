@@ -96,3 +96,10 @@ Updated database to add a feature to show the next game being added.
 
 ### Mobile
 ![Demonstration](image-1.png)
+
+
+## V0.1.1
+
+Added a sidebar (only on desktop for now)
+
+![Sidebar](image-2.png)
