@@ -1,0 +1,351 @@
+/* ==========================================================================
+   Sidebar, inspired by SB Admin 2
+   Requires: Bootstrap 5 + Font Awesome 6 (both loaded in index.html)
+   ========================================================================== */
+
+:root {
+  --sidebar-width: 14rem;
+  --sidebar-width-collapsed: 6.5rem;
+  --sidebar-gradient-start: #4e73df;
+  --sidebar-gradient-end: #224abe;
+  --sidebar-text: rgba(255, 255, 255, 0.8);
+  --sidebar-text-strong: #fff;
+  --sidebar-muted: rgba(255, 255, 255, 0.4);
+  --sidebar-line: rgba(255, 255, 255, 0.15);
+}
+
+body {
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: #f8f9fc;
+}
+
+/* ---------- Page layout ---------- */
+
+#wrapper {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+#content-wrapper {
+  flex: 1 1 auto;
+  min-width: 0; /* lets content shrink instead of overflowing */
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  height: 4.375rem;
+  padding: 0 1rem;
+  background: #fff;
+  box-shadow: 0 0.15rem 1.75rem rgba(58, 59, 69, 0.1);
+}
+
+/* ---------- Sidebar shell ---------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  flex: 0 0 var(--sidebar-width);
+  width: var(--sidebar-width);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(
+    180deg,
+    var(--sidebar-gradient-start) 10%,
+    var(--sidebar-gradient-end) 100%
+  );
+  transition: width 0.2s ease, flex-basis 0.2s ease;
+}
+
+.sidebar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Brand ---------- */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 4.375rem;
+  padding: 1.5rem 1rem;
+  color: var(--sidebar-text-strong);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sidebar-brand:hover {
+  color: var(--sidebar-text-strong);
+}
+
+.sidebar-brand-icon {
+  font-size: 2rem;
+  transform: rotate(-15deg);
+}
+
+.sidebar-brand-text {
+  margin: 0 0.75rem;
+}
+
+/* ---------- Dividers and headings ---------- */
+
+.sidebar-divider-top {
+  margin: 0 1rem 1rem;
+  border: 0;
+  border-top: 1px solid var(--sidebar-line);
+  opacity: 1;
+}
+
+.sidebar-divider {
+  height: 0;
+  margin: 0 1rem 1rem;
+  border-top: 1px solid var(--sidebar-line);
+}
+
+.sidebar-heading {
+  padding: 0 1rem;
+  margin-bottom: 0.25rem;
+  color: var(--sidebar-muted);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.13rem;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+/* ---------- Top-level items ---------- */
+
+.sidebar-item {
+  position: relative; /* anchors the flyout when the sidebar is collapsed */
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--sidebar-text);
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sidebar-link i {
+  width: 1.25rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.sidebar-link:hover,
+.sidebar-item.active > .sidebar-link {
+  color: var(--sidebar-text-strong);
+}
+
+.sidebar-item.active > .sidebar-link {
+  font-weight: 700;
+}
+
+.sidebar-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+/* Chevron on links that open a sub-menu (drawn with borders, no icon font needed) */
+.sidebar-link[data-bs-toggle="collapse"]::after {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  opacity: 0.6;
+  transform: rotate(45deg); /* open: points down */
+  transition: transform 0.2s ease;
+}
+
+.sidebar-link[data-bs-toggle="collapse"].collapsed::after {
+  transform: rotate(-45deg); /* closed: points right */
+}
+
+/* ---------- Sub-menus (expanded sidebar) ---------- */
+
+.sidebar-item > .collapse,
+.sidebar-item > .collapsing {
+  padding: 0 1rem 0.5rem;
+}
+
+.collapse-inner {
+  padding: 0.5rem 0;
+  background: #fff;
+  border-radius: 0.35rem;
+}
+
+.collapse-header {
+  margin: 0;
+  padding: 0.5rem 1.5rem;
+  color: #b7b9cc;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.13rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.collapse-item {
+  display: block;
+  margin: 0 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.35rem;
+  color: #3a3b45;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.collapse-item:hover,
+.collapse-item:focus-visible {
+  background: #eaecf4;
+  color: #2e2f37;
+}
+
+.collapse-item.active {
+  color: var(--sidebar-gradient-start);
+  font-weight: 700;
+}
+
+.collapse-divider {
+  margin: 0.5rem 1rem;
+  border-top: 1px solid #e3e6f0;
+}
+
+/* ---------- Round toggle button ---------- */
+
+.sidebar-toggler-wrap {
+  margin-top: auto; /* pushes it to the bottom of the sidebar */
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.sidebar-toggler {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.sidebar-toggler:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.sidebar-toggler:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.sidebar-toggler i {
+  transition: transform 0.2s ease;
+}
+
+/* ==========================================================================
+   Collapsed state (.sidebar.toggled): icons on top, small labels below,
+   sub-menus open as a flyout to the right
+   ========================================================================== */
+
+.sidebar.toggled {
+  flex-basis: var(--sidebar-width-collapsed);
+  width: var(--sidebar-width-collapsed);
+  overflow: visible; /* lets the flyouts stick out */
+}
+
+.sidebar.toggled .sidebar-brand-text,
+.sidebar.toggled .sidebar-heading {
+  display: none;
+}
+
+.sidebar.toggled .sidebar-link {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  width: var(--sidebar-width-collapsed);
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+.sidebar.toggled .sidebar-link i {
+  width: auto;
+  font-size: 1rem;
+}
+
+.sidebar.toggled .sidebar-link span {
+  font-size: 0.65rem;
+}
+
+.sidebar.toggled .sidebar-link[data-bs-toggle="collapse"]::after {
+  display: none;
+}
+
+.sidebar.toggled .sidebar-toggler i {
+  transform: rotate(180deg);
+}
+
+/* Flyout */
+.sidebar.toggled .sidebar-item > .collapse {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  z-index: 1050;
+  min-width: 11rem;
+  margin-left: 0.5rem;
+  padding: 0;
+  transform-origin: left top;
+}
+
+.sidebar.toggled .sidebar-item > .collapse.show {
+  animation: sidebar-flyout-in 0.15s ease-out;
+  box-shadow: 0 0.15rem 1.75rem rgba(58, 59, 69, 0.25);
+  border-radius: 0.35rem;
+}
+
+/* No height animation for flyouts */
+.sidebar.toggled .sidebar-item > .collapsing {
+  display: none;
+  transition: none;
+}
+
+@keyframes sidebar-flyout-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-toggler i,
+  .sidebar-link[data-bs-toggle="collapse"]::after {
+    transition: none;
+  }
+  .sidebar.toggled .sidebar-item > .collapse.show {
+    animation: none;
+  }
+}

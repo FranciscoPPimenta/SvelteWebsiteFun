@@ -86,16 +86,16 @@
                     </div>
                     <div class="col-md-8">
                         <div class="card-body">
-                            <h3 class="card-title">Lore</h3>
+                            <h3 class="card-title">Games</h3>
                             <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
                             <div class="d-flex justify-content-between align-items-end">
                                 <small class="text-body-secondary">
                                     Last updated {timeSinceUpdate}
                                 </small>
-                                <button type="button" class="btn btn-outline-warning">
-                                    Go 
+                                <a href="/app/games" type="button" class="btn btn-warning">
+                                    Check them out! 
                                     <i class="fa-solid fa-chevron-right"></i>
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -116,9 +116,9 @@
                                 <small class="text-body-secondary">
                                     Last updated {timeSinceUpdate}
                                 </small>
-                                <button type="button" class="btn btn-outline-info">
-                                    Go <i class="fa-solid fa-chevron-right"></i>
-                                </button>
+                                <a href="#" type="button" class="btn btn-info">
+                                    Let's see how to improve! <i class="fa-solid fa-chevron-right"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -139,9 +139,9 @@
                                 <small class="text-body-secondary">
                                     Last updated {timeSinceUpdate}
                                 </small>
-                                <button type="button" class="btn btn-outline-success">
-                                    Go <i class="fa-solid fa-chevron-right"></i>
-                                </button>
+                                <a href="#" type="button" class="btn btn-success">
+                                    Check this out! <i class="fa-solid fa-chevron-right"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -162,8 +162,8 @@
                                 <small class="text-body-secondary">
                                     Last updated {timeSinceUpdate}
                                 </small>
-                                <a href="/app/upcoming_game" type="button" class="btn btn-outline-success">
-                                    Go <i class="fa-solid fa-chevron-right"></i>
+                                <a href="/app/upcoming_game" type="button" class="btn btn-primary">
+                                    What's to come?! <i class="fa-solid fa-chevron-right"></i>
                                 </a>
                             </div>
                         </div>
