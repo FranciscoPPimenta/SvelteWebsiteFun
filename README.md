@@ -103,3 +103,15 @@ Updated database to add a feature to show the next game being added.
 Added a sidebar for the all games page(only on desktop for now)
 
 ![Sidebar](image-2.png)
+
+## V0.1.2
+
+Updated Sidebar (only desktop for now)
+Fixed CSS and Animations
+V0.1.3 expected to have added stuff
+
+### Shortened
+![Sidebar](image-3.png)
+
+### Extended
+![Sidebar](image-4.png)

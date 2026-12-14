@@ -1,39 +1,35 @@
 <script>
-    import { onMount } from 'svelte';
     import './home.css';
     import './mobile_main.css';
-    import { initializeSidebar } from './sidebar.js';
     let { data } = $props();
-
-    onMount(initializeSidebar);
+    let toggled = $state(true);
 </script>
 
 <div id="wrapper">
-
-  <nav class="sidebar" id="sidebar" aria-label="Main navigation">
-
+  <nav class="sidebar" class:toggled id="nav">
     <a class="sidebar-brand" href="index.html">
-      <span class="sidebar-brand-icon"></span>
-      <span class="sidebar-brand-text">Games</span>
+      <span class="logo">Logo</span>
+      <span class="brand-text">Brand</span>
     </a>
-
-    <hr class="sidebar-divider-top">
-
-    <ul class="sidebar-nav" id="sidebarAccordion">
-
+    <ul class="sidebar-nav">
+      <li class="sidebar-item">
+        <a class="sidebar-link" href="/app/games">
+          <i class="fa-solid fa-gamepad"></i>
+          <span>Games</span>
+        </a>
+      </li>
     </ul>
-
     <div class="sidebar-toggler-wrap d-none d-md-block">
-      <button class="sidebar-toggler" type="button" data-sidebar-toggle
-              aria-controls="sidebar" aria-expanded="true" aria-label="Toggle sidebar">
-        <i class="fa-solid fa-angle-left"></i>
-      </button>
+      <button class="sidebar-toggler" aria-label="toggleBtn" type="button" onclick={() => toggled = !toggled}>
+        <i class="fa-solid"
+         class:fa-angle-left={!toggled}
+         class:fa-angle-right={toggled}></i></button>
     </div>
+      
+
   </nav>
-
-  <div id="content-wrapper">
-
+  
+  <div class="main-wrapper">
+    
   </div>
-
 </div>
-
