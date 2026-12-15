@@ -124,8 +124,9 @@ Inserted Submenu with database connection
 ### Both shortened and extended sidebar
 
 Showcasing updated Sidebar with Database games
+
 ![UpdatedSidebar](<Video Project 1 (1).gif>)
-teste
+
 
 
 ## V0.2 (Back-end)
