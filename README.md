@@ -125,7 +125,7 @@ Inserted Submenu with database connection
 
 Showcasing updated Sidebar with Database games <br/>
 
-<img src="Video Project 1 (1).gif" alt="drawing" width="2000px"/>
+<img src="GIF.gif" alt="drawing" width="2000px"/>
 
 
 ## V0.2 (Back-end)
