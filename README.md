@@ -127,8 +127,7 @@ Inserted Submenu with database connection
 ### Extended
 ![Sidebar](image-6.png)
 
-Video showcasing animations
-https://www.youtube.com/watch?v=QlsTcqHo0G8
+Video showcasing animations [Peek](https://www.youtube.com/watch?v=QlsTcqHo0G8)
 
 
 ## V0.2 (Back-end)
