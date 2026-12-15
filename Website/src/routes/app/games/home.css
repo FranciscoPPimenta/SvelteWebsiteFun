@@ -1,95 +1,323 @@
-* {
-    box-sizing: border-box;
-}
+@media (min-width: 769px) {
+  * {
+        box-sizing: border-box;
+    }
 
-a{
-    text-decoration: none;
-    color: inherit;
-}
+    a{
+        text-decoration: none;
+        color: inherit;
+    }
 
-html, body {
-    margin: 0;
-    padding: 0;
-}
+    html, body {
+        margin: 0;
+        padding: 0;
+    }
 
-#wrapper{
-    display: flex;
-    align-items: flex-start;
-    min-height: 100vh;
-}
+    #wrapper{
+        display: flex;
+        align-items: flex-start;
+        min-height: 100vh;
+    }
 
 
-.sidebar{
-    position: sticky;
-    top: 0;
-    flex: 0 0 14rem;
-    width: 14rem;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    overflow-x: hidden;
-    background: linear-gradient(
-        180deg,
-        #4e73df 100%,
-        #224abe 100%
-    );
-    transition: width 0.2s ease, flex-basis 0.2s ease;
-}
+    .sidebar{
+        position: sticky;
+        top: 0;
+        flex: 0 0 14rem;
+        width: 14rem;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: linear-gradient(
+            180deg,
+            #4e73df 100%,
+            #224abe 100%
+        );
+        transition: width 0.2s ease, flex-basis 0.2s ease;
+    }
 
-.sidebar.toggled {
-    width: 4rem;
-    flex-basis: 4rem;   
-    overflow: visible;
-}
+    .sidebar.toggled {
+        width: 6.5rem;
+        flex-basis: 6.5rem;   
+        overflow: visible;
+    }
 
-.sidebar.toggled .brand-text {
-    display: none;
-}
+    .sidebar.toggled .sidebar-brand-text {
+        display: none;
+    }
 
-.sidebar-nav{
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 4.375rem;
+      padding: 1.5rem 1rem;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.05rem;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+    }
 
-.sidebar-divider {
-  height: 0;
-  margin: 0 1rem 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
+    .sidebar-brand:hover {
+      color: #fff;
+    }
 
-.sidebar-divider-top {
-  margin: 0 1rem 1rem;
-  border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.15)   ;
-  opacity: 1;
-}
+    .sidebar-brand-icon {
+      font-size: 2rem;
+      transform: rotate(-15deg);
+    }
 
-.sidebar-toggler {
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.7);
-  cursor: pointer;
-}
+    .sidebar-brand-text {
+      margin: 0 0.75rem;
+    }
 
-.sidebar-toggler-wrap {
-  margin-top: auto;
-  padding: 1rem 0;
-  text-align: center;
-}
+    .sidebar-nav{
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
 
-.sidebar-nav {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
+    .sidebar-divider {
+      height: 0;
+      margin: 0 1rem 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
 
-#main-wrapper {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 100vh;
+    .sidebar-divider-top {
+      margin: 0 1rem 1rem;
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15)   ;
+      opacity: 1;
+    }
+
+    .sidebar-toggler {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+    }
+
+    .sidebar-toggler-wrap {
+      margin-top: auto;
+      padding: 1rem 0;
+      text-align: center;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar-item {
+      position: relative;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.85rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    button.sidebar-link {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sidebar-link i {
+      width: 1.25rem;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-item.active > .sidebar-link {
+      color: #fff;
+    }
+
+    .sidebar-item.active > .sidebar-link {
+      font-weight: 700;
+    }
+
+    .sidebar-link:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -2px;
+    }
+
+    .sidebar.toggled .sidebar-link {
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.25rem;
+      width: 6.5rem;
+      padding: 0.75rem 1rem;
+      text-align: center;
+    }
+
+    .sidebar.toggled .sidebar-link i {
+      width: auto;
+      font-size: 1rem;
+    }
+
+    .sidebar.toggled .sidebar-link span {
+      font-size: 0.65rem;
+    }
+
+    .sidebar.toggled .sidebar-link[data-bs-toggle="collapse"]::after {
+      display: none;
+    }
+
+    .sidebar-divider-top {
+      margin: 0 1rem 1rem;
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      opacity: 1;
+    }
+
+    .sidebar-divider {
+      height: 0;
+      margin: 0 1rem 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .sidebar-heading {
+      padding: 0 1rem;
+      margin-bottom: 0.25rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.13rem;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    
+    .sidebar-link[data-bs-toggle="collapse"].collapsed::after {
+      transform: rotate(-45deg); /* closed: points right */
+    }
+
+    .sidebar-item > .collapse,
+    .sidebar-item > .collapsing {
+      padding: 0 1rem 0.5rem;
+    }
+
+    .collapse-inner {
+      padding: 0.5rem 0;
+      background: #fff;
+      border-radius: 0.35rem;
+    }
+
+    .collapse-header {
+      margin: 0;
+      padding: 0.5rem 1.5rem;
+      color: #b7b9cc;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.13rem;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .collapse-item {
+      display: block;
+      margin: 0 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.35rem;
+      color: #3a3b45;
+      font-size: 0.85rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .collapse-item:hover,
+    .collapse-item:focus-visible {
+      background: #eaecf4;
+      color: #2e2f37;
+    }
+
+    .collapse-item.active {
+      color: #4e73df;
+      font-weight: 700;
+    }
+
+    .collapse-divider {
+      margin: 0.5rem 1rem;
+      border-top: 1px solid #e3e6f0;
+    }
+
+    #main-wrapper {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 100vh;
+    }
+
+    .sidebar.toggled .sidebar-item > .collapse {
+      position: absolute;
+      top: 0;
+      left: 100%;
+      z-index: 1050;
+      min-width: 11rem;
+      margin-left: 0.5rem;
+      padding: 0;
+      transform-origin: left top;
+    }
+
+    .sidebar.toggled .sidebar-submenu {
+      position: absolute;
+      top: 0;
+      left: 100%;
+      z-index: 1050;
+      min-width: 11rem;
+      margin-left: 0.5rem;
+      padding: 0;
+      transform-origin: left top;
+      animation: sidebar-flyout-in 0.15s ease-out;
+    }
+
+    .sidebar.toggled .sidebar-submenu .collapse-inner {
+      margin: 0;
+      box-shadow: 0 0.15rem 1.75rem rgba(58, 59, 69, 0.25);
+    }
+
+    .sidebar-submenu {
+      padding: 0 1rem 0.5rem;
+    }
+
+    @keyframes sidebar-flyout-in {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar,
+      .sidebar-toggler i,
+      .sidebar-link[data-bs-toggle="collapse"]::after {
+        transition: none;
+      }
+      .sidebar.toggled .sidebar-item > .collapse.show {
+        animation: none;
+      }
+    }
+
 }

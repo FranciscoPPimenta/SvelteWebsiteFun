@@ -87,7 +87,7 @@ Will be used for
 
 # Updates
 
-## V0.1
+## V0.1 (Front-end focus)
 
 Updated database to add a feature to show the next game being added.
 
@@ -115,3 +115,14 @@ V0.1.3 expected to have added stuff
 
 ### Extended
 ![Sidebar](image-4.png)
+
+## V0.1.3
+Updated Sidebar (only desktop)
+Fixed CSS and Animations (again)
+Inserted Submenu with database connection
+
+### Both shortened and extended sidebar
+<video controls src="Video Project 1.mp4" title="Title">Showcasing updated Sidebar with Database games</video>
+
+
+## V0.2 (Back-end)
