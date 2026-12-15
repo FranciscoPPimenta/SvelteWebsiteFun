@@ -127,7 +127,8 @@ Inserted Submenu with database connection
 ### Extended
 ![Sidebar](image-6.png)
 
-YouTube Video showcasing animations [Peek](https://www.youtube.com/watch?v=QlsTcqHo0G8){:target="_blank"}
+YouTube Video showcasing animations [Peek](https://www.youtube.com/watch?v=QlsTcqHo0G8) ("CTRL+CLICK" to open in new tab) 
+
 
 
 ## V0.2 (Back-end)
