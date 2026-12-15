@@ -121,11 +121,11 @@ Updated Sidebar (only desktop)
 Fixed CSS and Animations (again)
 Inserted Submenu with database connection
 
-### Both shortened and extended sidebar
+### Shortened
+![Sidebar](image-5.png)
 
-Showcasing updated Sidebar with Database games <br/>
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/QlsTcqHo0G8?si=_CSQssK36Q9Zso81" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+### Extended
+![Sidebar](image-6.png)
 
 
 ## V0.2 (Back-end)
