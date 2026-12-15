@@ -123,7 +123,7 @@ Inserted Submenu with database connection
 
 ### Both shortened and extended sidebar
 
-Showcasing updated Sidebar with Database games
+Showcasing updated Sidebar with Database games <br/>
 
 ![UpdatedSidebar](<Video Project 1 (1).gif>)
 
