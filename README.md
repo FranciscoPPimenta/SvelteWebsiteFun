@@ -125,7 +125,7 @@ Inserted Submenu with database connection
 
 Showcasing updated Sidebar with Database games <br/>
 
-<img src="GIF.gif" alt="drawing" width="auto"/>
+[![Video Title](https://img.youtube.com/vi/QlsTcqHo0G8/0.jpg)](https://www.youtube.com/watch?v=QlsTcqHo0G8)
 
 
 ## V0.2 (Back-end)
