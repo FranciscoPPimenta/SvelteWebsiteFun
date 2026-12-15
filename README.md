@@ -125,7 +125,7 @@ Inserted Submenu with database connection
 
 Showcasing updated Sidebar with Database games <br/>
 
-[![Video Title](https://img.youtube.com/vi/QlsTcqHo0G8/0.jpg)](https://www.youtube.com/watch?v=QlsTcqHo0G8)
+<iframe width="560" height="315" src="https://www.youtube.com/embed/QlsTcqHo0G8?si=_CSQssK36Q9Zso81" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 
 ## V0.2 (Back-end)
