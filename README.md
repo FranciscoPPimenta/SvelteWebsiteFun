@@ -122,7 +122,10 @@ Fixed CSS and Animations (again)
 Inserted Submenu with database connection
 
 ### Both shortened and extended sidebar
-<video controls src="Video Project 1.mp4" title="Title">Showcasing updated Sidebar with Database games</video>
+
+Showcasing updated Sidebar with Database games
+![UpdatedSidebar](<Video Project 1 (1).gif>)
+teste
 
 
 ## V0.2 (Back-end)
