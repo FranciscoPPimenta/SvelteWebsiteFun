@@ -30,7 +30,7 @@
               {#if data.games}
                 <h2 class="collapse-header">Released Games</h2>
                 {#each data.games as game}
-                  <a class="collapse-item" href="#">{game.name}</a>
+                  <a class="collapse-item" href="/app/game/{game.id}">{game.name}</a>
                 {/each}
               {/if}
               {#if data.upcoming}
