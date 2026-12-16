@@ -1,0 +1,22 @@
+@media (max-width: 768px) {
+  * {
+        box-sizing: border-box;
+    }
+
+    a{
+        text-decoration: none;
+        color: inherit;
+    }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+    }
+
+    #wrapper{
+        display: flex;
+        align-items: flex-start;
+        min-height: 100vh;
+    }
+
+}

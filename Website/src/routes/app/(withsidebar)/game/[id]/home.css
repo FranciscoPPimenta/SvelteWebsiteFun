@@ -206,7 +206,10 @@
       text-align: left;
     }
 
-    
+    .active{
+      color: rgba(255, 255, 255, 0.7);
+    }
+
     .sidebar-link[data-bs-toggle="collapse"].collapsed::after {
       transform: rotate(-45deg); /* closed: points right */
     }
