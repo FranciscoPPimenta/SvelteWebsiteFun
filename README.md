@@ -148,3 +148,10 @@ Updated Sidebar on Mobile (WOHOOO)
 YouTube Video WebDevLog#2 [WebDevLog](https://youtu.be/E5m-RMoPQsI) ("CTRL+CLICK" to open in a new tab)
 
 ## V0.2 (Back-end)
+
+## V0.2.1
+
+Login/Register working
+
+![Login](image.png)
+Image only for testing purposes

@@ -19,4 +19,15 @@
         min-height: 100vh;
     }
 
+    .carouselItems{
+        height:23vh;
+        overflow: hidden;
+    }
+
+    .carouselImgs{
+        width: 100%;
+        object-fit:cover;
+        filter:brightness(0.45);
+    }
+
 }

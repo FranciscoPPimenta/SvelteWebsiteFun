@@ -116,7 +116,7 @@
                                 <small class="text-body-secondary">
                                     Last updated {timeSinceUpdate}
                                 </small>
-                                <a href="#" type="button" class="btn btn-info">
+                                <a href="/app/tools/calculator/" type="button" class="btn btn-info">
                                     Let's see how to improve! <i class="fa-solid fa-chevron-right"></i>
                                 </a>
                             </div>
@@ -139,7 +139,7 @@
                                 <small class="text-body-secondary">
                                     Last updated {timeSinceUpdate}
                                 </small>
-                                <a href="#" type="button" class="btn btn-success">
+                                <a href="/app/game/{youngestGame?.id}" type="button" class="btn btn-success">
                                     Check this out! <i class="fa-solid fa-chevron-right"></i>
                                 </a>
                             </div>

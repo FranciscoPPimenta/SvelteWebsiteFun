@@ -15,22 +15,3 @@ export async function load() {
     upcoming: upcomingResult.data ?? [],
   };
 }
-
-/**
-* @param {string} email
-* @param {string} password
-*/
-
-async function signUpUser(email, password) {
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-  });
-
-  if (error) {
-    console.error(error.message);
-    return;
-  }
-
-  console.log(data.user);
-}

@@ -74,6 +74,13 @@
       opacity: 1;
     }
 
+    .sidebar-divider-bottom {
+      margin: 0 1rem 1rem;
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15)   ;
+      opacity: 1;
+    }
+
     .sidebar-toggler {
       width: 2.5rem;
       height: 2.5rem;
@@ -301,5 +308,23 @@
         animation: none;
       }
     }
+
+    .user-row{
+      background-color: #3b5cc0;
+      border-radius: 5px;
+      margin: 0 1rem 0.2rem 1rem;
+      transition: all 0.5s ease;
+      color: rgb(190, 190, 170);
+    }
+
+    .user-row:hover{
+      background-color: #1241d1;
+      color: white;
+    }
+
+    .user-sidebar-item{
+      padding: 0.5rem;
+    }
+
 
 }
