@@ -144,7 +144,7 @@ Updated Sidebar on Mobile (WOHOOO)
 ## Mobile
 
 ![Sidebar](image-9.png)
-<img src="image-9.png" width="100" height="100">
+<img src="image-9.png" width="200" height="500">
 ![Sidebar](image-10.png)
 <img src="image-10.png" width="100" height="100">
 
