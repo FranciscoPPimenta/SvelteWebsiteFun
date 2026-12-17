@@ -95,8 +95,7 @@ Updated database to add a feature to show the next game being added.
 ![Demonstration](image.png)
 
 ### Mobile
-![Demonstration](image-1.png)
-
+<img src="image-1.png" width="200" height="500">
 
 ## V0.1.1
 
@@ -143,10 +142,8 @@ Updated Sidebar on Mobile (WOHOOO)
 
 ## Mobile
 
-![Sidebar](image-9.png)
 <img src="image-9.png" width="200" height="500">
-![Sidebar](image-10.png)
-<img src="image-10.png" width="100" height="100">
+<img src="image-10.png" width="200" height="500">
 
 YouTube Video WebDevLog#2 [WebDevLog](https://youtu.be/E5m-RMoPQsI) ("CTRL+CLICK" to open in a new tab)
 
