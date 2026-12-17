@@ -144,7 +144,9 @@ Updated Sidebar on Mobile (WOHOOO)
 ## Mobile
 
 ![Sidebar](image-9.png)
+<img src="image-9.png" width="100" height="100">
 ![Sidebar](image-10.png)
+<img src="image-10.png" width="100" height="100">
 
 YouTube Video WebDevLog#2 [WebDevLog](https://youtu.be/E5m-RMoPQsI) ("CTRL+CLICK" to open in a new tab)
 
