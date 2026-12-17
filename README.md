@@ -127,8 +127,25 @@ Inserted Submenu with database connection
 ### Extended
 ![Sidebar](image-6.png)
 
-YouTube Video showcasing animations [Peek](https://www.youtube.com/watch?v=QlsTcqHo0G8) ("CTRL+CLICK" to open in new tab) 
+YouTube Video showcasing animations [Peek](https://www.youtube.com/watch?v=QlsTcqHo0G8) ("CTRL+CLICK" to open in a new tab) 
+
+## V0.1.4
+Updated Sidebar on Mobile (WOHOOO)
 
 
+## Desktop
+
+### Shortened 
+![Sidebar](image-7.png)
+
+### Extended
+![Sidebar](image-8.png)
+
+## Mobile
+
+![Sidebar](image-9.png)
+![Sidebar](image-10.png)
+
+YouTube Video WebDevLog#2 [WebDevLog](https://youtu.be/E5m-RMoPQsI) ("CTRL+CLICK" to open in a new tab)
 
 ## V0.2 (Back-end)

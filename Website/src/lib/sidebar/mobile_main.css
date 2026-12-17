@@ -9,8 +9,7 @@
         height: 100vh;
         display: flex;
         flex-direction: column;
-        overflow-y: auto;
-        overflow-x: hidden;
+        overflow-y: visible;
         background: linear-gradient(
             180deg,
             #4e73df 100%,
@@ -247,7 +246,7 @@
       transform-origin: left top;
     }
 
-    .sidebar.toggled .sidebar-submenu {
+    .sidebar .sidebar-submenu {
       position: absolute;
       top: 0;
       left: 100%;
@@ -258,7 +257,7 @@
       transform-origin: left top;
     }
 
-    .sidebar.toggled .sidebar-submenu .collapse-inner {
+    .sidebar .sidebar-submenu .collapse-inner {
       margin: 0;
       box-shadow: 0 0.15rem 1.75rem rgba(58, 59, 69, 0.25);
     }
