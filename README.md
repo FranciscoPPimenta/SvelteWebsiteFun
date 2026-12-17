@@ -92,16 +92,16 @@ Will be used for
 Updated database to add a feature to show the next game being added.
 
 ### Computer
-![Demonstration](imgs/image.png)
+![Demonstration](/imgs/image.png)
 
 ### Mobile
-<img src="imgs/image-1.png" width="200" height="500">
+<img src="/imgs/image-1.png" width="200" height="500">
 
 ## V0.1.1
 
 Added a sidebar for the all games page(only on desktop for now)
 
-![Sidebar](imgs/image-2.png)
+![Sidebar](/imgs/image-2.png)
 
 ## V0.1.2
 
@@ -110,10 +110,10 @@ Fixed CSS and Animations
 V0.1.3 expected to have added stuff
 
 ### Shortened
-![Sidebar](imgs/image-3.png)
+![Sidebar](/imgs/image-3.png)
 
 ### Extended
-![Sidebar](imgs/image-4.png)
+![Sidebar](/imgs/image-4.png)
 
 ## V0.1.3
 Updated Sidebar (only desktop)
@@ -121,10 +121,10 @@ Fixed CSS and Animations (again)
 Inserted Submenu with database connection
 
 ### Shortened
-![Sidebar](imgs/image-5.png)
+![Sidebar](/imgs/image-5.png)
 
 ### Extended
-![Sidebar](imgs/image-6.png)
+![Sidebar](/imgs/image-6.png)
 
 YouTube Video showcasing animations [Peek](https://www.youtube.com/watch?v=QlsTcqHo0G8) ("CTRL+CLICK" to open in a new tab) 
 
@@ -135,15 +135,15 @@ Updated Sidebar on Mobile (WOHOOO)
 ## Desktop
 
 ### Shortened 
-![Sidebar](imgs/image-7.png)
+![Sidebar](/imgs/image-7.png)
 
 ### Extended
-![Sidebar](imgs/image-8.png)
+![Sidebar](/imgs/image-8.png)
 
 ## Mobile
 
-<img src="imgs/image-9.png" width="200" height="500">
-<img src="imgs/image-10.png" width="200" height="500">
+<img src="/imgs/image-9.png" width="200" height="500">
+<img src="/imgs/image-10.png" width="200" height="500">
 
 YouTube Video WebDevLog#2 [WebDevLog](https://youtu.be/E5m-RMoPQsI) ("CTRL+CLICK" to open in a new tab)
 
