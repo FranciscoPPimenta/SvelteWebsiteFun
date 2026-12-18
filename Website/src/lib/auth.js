@@ -6,20 +6,20 @@ import { supabase } from '#lib/supabaseClient.js';
  * @param {string} password 
  */
 
-export async function loginUser(email, password) {
-    console.count("Login called");
-
+export async function loginUser(email, password, rememberMe = false) {
+    sessionStorage.setItem("rememberMe", String(rememberMe));
+    console.log(rememberMe);
     const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password
     });
 
     if (error) {
-        console.error("Login error:", error.message);
-        return;
+        console.error(error.message);
+        return false;
     }
 
-    console.log("Login successful:", data.user);
+    return true;
 }
 
 /**

@@ -1,0 +1,23 @@
+@media (min-width:769px) {
+    *{
+        margin: 0;
+        padding: 0;
+    }
+
+    #reg_place{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100dvh;
+    }
+
+    .formLogin{
+        padding: 10rem 1rem 3rem 1rem;
+        background-color: aliceblue;
+        border-radius: 5px;
+    }
+
+    .hide{
+        display: none;
+    }
+}

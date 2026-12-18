@@ -3,6 +3,7 @@
         position: sticky;
         top: 0;
         flex: 0 0 14rem;
+        z-index: 1050;
         width: 14rem;
         height: 100vh;
         display: flex;
@@ -266,11 +267,15 @@
       transform-origin: left top;
     }
 
+    .sidebar-toggled{
+      overflow: visible;
+    }
+
     .sidebar.toggled .sidebar-submenu {
       position: absolute;
       top: 0;
       left: 100%;
-      z-index: 1050;
+      z-index: 1051;
       min-width: 11rem;
       margin-left: 0.5rem;
       padding: 0;
@@ -324,7 +329,12 @@
 
     .user-sidebar-item{
       padding: 0.5rem;
+      transition: all 0.3s 0.05s ease;
     }
 
+    .user-sidebar-item.toggled{
+      padding: 1rem;
+      font-size: 12px;
+    }
 
 }
