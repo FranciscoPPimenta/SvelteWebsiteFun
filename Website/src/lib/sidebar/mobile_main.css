@@ -7,7 +7,7 @@
         flex: 0 0 14rem;
         width: 6.5rem;
         flex-basis: 6.5rem;
-        height: 100vh;
+        height: 100dvh;
         display: flex;
         flex-direction: column;
         overflow-y: visible;
@@ -59,10 +59,13 @@
     }
 
     .sidebar-nav{
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
+      list-style: none;
+      margin: 0;
+      padding: 0; 
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+  }
 
     .sidebar-divider {
       height: 0;
@@ -268,27 +271,22 @@
     }
 
     .sidebar-toggler-wrap {
+      display: none;
       margin-top: auto;
       padding: 1rem 0;
       text-align: center;
     }
 
-    .user-row{
-      background-color: #3b5cc0;
-      border-radius: 5px;
-      margin: 0 1rem 0.2rem 1rem;
-      transition: all 0.5s ease;
-      color: rgb(190, 190, 170);
+    .sidebar-item.account{
+      margin-top:auto;
+      align-self: center;
     }
 
-    .user-row:hover{
-      background-color: #1241d1;
-      color: white;
-    }
-
-    .user-sidebar-item{
-      padding: 1rem;
-      font-size: 10px;
+    .sidebar .sidebar-item.account > .sidebar-submenu {
+      top: auto;
+      bottom: 0;
+      margin-bottom: 1rem;
+      transform-origin: right bottom;
     }
 
     @keyframes sidebar-flyout-in {

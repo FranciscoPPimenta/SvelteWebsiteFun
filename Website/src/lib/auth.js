@@ -16,23 +16,41 @@ export async function loginUser(email, password, rememberMe = false) {
 
     if (error) {
         console.error(error.message);
-        return false;
+        return {success: false, message:"Email and Password combination is incorrect"};
     }
 
-    return true;
+    return {success: true, message:""};
 }
 
 /**
  * 
  * @param {string} email 
  * @param {string} password 
+ * @param {string} displayName
  */
 
-export async function signUpUser(email, password) {
-    return await supabase.auth.signUp({
+export async function signUpUser(email, password,displayName) {
+    const { data, error } = await supabase.auth.signUp({
         email,
-        password
+        password,
+        options: {
+            data:{
+                display_name: displayName,
+            },
+            emailRedirectTo: `${window.location.origin}/app/account`
+        }
     });
+
+    if (error) {
+        console.error(error.message);
+        return { success: false, message: error.message };
+    }
+
+    return {
+        success: true,
+        confirmed: !!data.session,
+        message: "Please check your email to confirm your account."
+    };
 }
 
 export async function logoutUser() {

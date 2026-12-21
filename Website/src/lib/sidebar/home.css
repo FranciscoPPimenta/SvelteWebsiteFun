@@ -5,7 +5,7 @@
         flex: 0 0 14rem;
         z-index: 1050;
         width: 14rem;
-        height: 100vh;
+        height: 100dvh;
         display: flex;
         flex-direction: column;
         overflow-y: auto;
@@ -57,9 +57,12 @@
     }
 
     .sidebar-nav{
-        list-style: none;
-        margin: 0;
-        padding: 0;
+      display: flex;
+      list-style: none;
+      flex-direction: column;
+      flex: 1;
+      margin: 0;
+      padding: 0;
     }
 
     .sidebar-divider {
@@ -93,7 +96,7 @@
     }
 
     .sidebar-toggler-wrap {
-      margin-top: auto;
+      margin-top: 0;
       padding: 1rem 0;
       text-align: center;
     }
@@ -283,6 +286,12 @@
       animation: sidebar-flyout-in 0.15s ease-out;
     }
 
+    .sidebar.toggled .sidebar-item.account > .sidebar-submenu {
+      top: auto;
+      bottom: 0;
+      transform-origin: left bottom;
+    }
+
     .sidebar.toggled .sidebar-submenu .collapse-inner {
       margin: 0;
       box-shadow: 0 0.15rem 1.75rem rgba(58, 59, 69, 0.25);
@@ -290,6 +299,10 @@
 
     .sidebar-submenu {
       padding: 0 1rem 0.5rem;
+    }
+
+    .sidebar-item.account{
+      margin-top:auto;
     }
 
     @keyframes sidebar-flyout-in {
@@ -313,28 +326,4 @@
         animation: none;
       }
     }
-
-    .user-row{
-      background-color: #3b5cc0;
-      border-radius: 5px;
-      margin: 0 1rem 0.2rem 1rem;
-      transition: all 0.5s ease;
-      color: rgb(190, 190, 170);
-    }
-
-    .user-row:hover{
-      background-color: #1241d1;
-      color: white;
-    }
-
-    .user-sidebar-item{
-      padding: 0.5rem;
-      transition: all 0.3s 0.05s ease;
-    }
-
-    .user-sidebar-item.toggled{
-      padding: 1rem;
-      font-size: 12px;
-    }
-
 }
