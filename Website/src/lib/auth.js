@@ -37,7 +37,7 @@ export async function signUpUser(email, password,displayName) {
             data:{
                 display_name: displayName,
             },
-            emailRedirectTo: `${window.location.origin}/app/account`
+            emailRedirectTo: `${window.location.origin}/app/games`
         }
     });
 
@@ -61,4 +61,28 @@ export async function isLoggedIn() {
     const { data: { session } } = await supabase.auth.getSession();
 
     return !!session;
+}
+
+/**
+ * @param {string} email
+ * @param {string} code
+ */
+export async function confirmUser(email, code) {
+    const { data, error } = await supabase.auth.verifyOtp({
+        email,
+        token: code,
+        type: 'email'
+    });
+
+    if (error) {
+        return {
+            success: false,
+            message: "Invalid or expired verification code."
+        };
+    }
+
+    return {
+        success: true,
+        message: ""
+    };
 }

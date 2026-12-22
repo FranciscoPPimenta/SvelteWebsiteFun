@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { isLoggedIn, loginUser, logoutUser, signUpUser } from '#lib/auth.js';
+    import { isLoggedIn, loginUser, confirmUser, signUpUser } from '#lib/auth.js';
     import "./home.css";
     import "./mobile_main.css";
     import { supabase } from '#lib/supabaseClient.js';
@@ -13,6 +13,8 @@
     let errorMessage = $state("");
     let resultLogin = $state<{ success: boolean; message: string } | null>(null);
     let waitingConfirmation = $state(false);
+    let code = $state("");
+
 
     onMount(() => {
         checkLogin();
@@ -58,6 +60,16 @@
 
         waitingConfirmation = true;
     }
+
+    async function handleConfirmation() {
+        const result = await confirmUser(email, code);
+
+        if (result.success) {
+            goto('/app/games');
+        } else {
+            errorMessage = result.message;
+        }
+    }
 </script>
 
 <div class="container-fluid" id="reg_place">
@@ -95,14 +107,27 @@
         </div>
         <div id="register" class:d-none={hide}>
             {#if waitingConfirmation}
-                <div class="mb-3">
-                    <div class="alert alert-info text-center">
-                        <div class="spinner-border spinner-border-sm"></div>
-                        Waiting for email confirmation...
-                        <br>
-                        Please check your inbox.
+                <input
+                    type="text"
+                    class="form-control mb-3"
+                    placeholder="Verification code"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    bind:value={code}
+                />
+                {#if errorMessage}
+                    <div class="alert alert-danger">
+                        {errorMessage}
                     </div>
-                </div>
+                {/if}
+
+                <button
+                    class="btn btn-primary"
+                    onclick={handleConfirmation}
+                    disabled={!email || !code}
+                >
+                    Confirm account
+                </button>
             {:else}
                 <div class="mb-3">
                     <label for="emailInput" class="form-label">Email:</label>
@@ -120,13 +145,6 @@
                     <div id="passwordHelp" class="form-text">DO NOT share your password! We NEVER ask for it!</div>
                 </div>
                 <div class="mb-3 d-flex align-items-end">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox"
-                            id="rememberMe" bind:checked={rememberMe}>
-                        <label class="form-check-label" for="rememberMe">
-                            Remember me
-                        </label>
-                    </div>
                     <button type="button" class="btn btn-primary ms-auto"
                         onclick={() => handleRegister()}>
                         Sign Up
