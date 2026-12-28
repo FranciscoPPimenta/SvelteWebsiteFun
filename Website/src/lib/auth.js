@@ -86,3 +86,53 @@ export async function confirmUser(email, code) {
         message: ""
     };
 }
+
+/**
+ * @param {string} email
+*/
+
+export async function sendResetLink(email) {
+    console.log("Received email:", email);
+
+    if (!email?.trim()) {
+        return {
+            success: false,
+            message: "Please enter your email address."
+        };
+    }
+
+    const { error } = await supabase.auth.resetPasswordForEmail(
+        email.trim(),
+        {
+            redirectTo: `${window.location.origin}/app/reset_password`
+        }
+    );
+
+    if (error) {
+        return { success: false, message: error.message };
+    }
+
+    return { success: true, message: "Email sent if there's an account with this email!" };
+}
+
+/**
+ * 
+ * @param {string} password 
+ */
+
+export async function saveNewPassword(password) {
+  const { error } = await supabase.auth.updateUser({ password })
+
+  if (error) {
+    console.error('Could not update password:', error.message)
+    return{
+        success: false,
+        message: "Error updating password. Please try again later."
+    }
+  }
+
+  return {
+    success: true,
+    message: "Password changed successfully! Try logging back in!"
+  }
+}

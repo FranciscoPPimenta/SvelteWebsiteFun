@@ -152,7 +152,13 @@ YouTube Video WebDevLog#2 [WebDevLog](https://youtu.be/E5m-RMoPQsI) ("CTRL+CLICK
 ## Desktop Only
 
 Login Page/Register
-![Login](image-1.png)
+![Login](/imgs/image-11.png)
+
+## V0.1.6
+
+## Login Background
+
+![background](/imgs/image-15.png)
 
 ## V0.2 (Back-end)
 
@@ -160,5 +166,20 @@ Login Page/Register
 
 Login/Register working
 
-![Login](image.png)
+![Login](/imgs/image-12.png)
 Image only for testing purposes
+
+## V0.3.1
+
+## Registering
+
+### Confirmation Email
+![conf_email](/imgs/image-13.png)
+
+## Reset Password
+
+![reset_password](/imgs/image-14.png)
+
+### Reset Email
+
+![reset_email](/imgs/image-16.png)

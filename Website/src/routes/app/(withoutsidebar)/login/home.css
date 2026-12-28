@@ -1,23 +1,40 @@
-@media (min-width:769px) {
-    *{
+@media (min-width: 769px) {
+    * {
         margin: 0;
         padding: 0;
     }
 
-    #reg_place{
+    body{
+        background: url("/imgs/wuther.png");
+        background-size: auto 110%;
+        background-position: 0% 0%;
+    }
+
+    #reg_place {
         display: flex;
         justify-content: center;
         align-items: center;
         min-height: 100dvh;
     }
 
-    .formLogin{
-        padding: 10rem 1rem 3rem 1rem;
+    .formLogin {
+        padding: 5rem 7rem;
         background-color: aliceblue;
         border-radius: 5px;
     }
 
-    .hide{
+    .hide {
         display: none;
     }
+
+    @keyframes movingColor {
+        from {
+            --offset: 0%;
+        }
+
+        to {
+            --offset: 100%;
+        }
+    }
+    
 }
