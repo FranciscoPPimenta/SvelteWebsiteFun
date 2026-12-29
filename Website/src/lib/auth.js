@@ -125,9 +125,10 @@ export async function saveNewPassword(password) {
 
   if (error) {
     console.error('Could not update password:', error.message)
+
     return{
         success: false,
-        message: "Error updating password. Please try again later."
+        message: error.message
     }
   }
 

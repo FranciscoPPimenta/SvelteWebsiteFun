@@ -45,4 +45,7 @@
             </button>
         </div>
     </div>
+    <div class="row" id="allGames">
+        
+    </div>
   </div>

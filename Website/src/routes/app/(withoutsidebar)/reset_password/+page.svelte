@@ -1,14 +1,19 @@
 <script lang="ts">
-    import { loginUser, saveNewPassword } from '#lib/auth.js';
+    import { saveNewPassword, loginUser, sendResetLink } from '#lib/auth.js';
     import "./home.css";
     import "./mobile_main.css";
     import { goto } from '$app/navigation';
+    import { slide } from 'svelte/transition';
 
-    let rememberMe = $state(false);
-    let email = $state(''), password = $state(''),displayName = $state(''),confirmPassword = $state('');
-    let errorMessage = $state("");
-    let resultLogin = $state<{ success: boolean; message: string } | null>(null);
+
+    let password = $state(''),confirmPassword = $state(''),email = $state('');
+    let resultForgot = $state<{ success: boolean; message: string} | null>(null);
     let waitingConfirmation = $state(false);
+    let rememberMe = $state(false);
+    let resultLogin = $state<{ success: boolean; message: string } | null>(null);
+    let login = $state(true);
+    let forgot = $state(false);
+
 
     let passwordRequirements = $derived([
         {
@@ -42,22 +47,36 @@
     );
 
     async function handleRegister() {
-        const result = await saveNewPassword(password);
-
-        if (!result.success) {
-            errorMessage = result.message;
-            return;
+        resultForgot = await saveNewPassword(password);
+        password = '';
+        if(resultForgot.success === true){
+            console.log("sexo");
+            waitingConfirmation = true;
         }
+    }
 
+    async function handleLogin() {
+        resultLogin = await loginUser(email, password, rememberMe);
+
+        if(resultLogin?.success) await goto('/app/account');
+    }
+
+    async function handleForgot(){
+        resultForgot = await sendResetLink(email);
+        
     }
 
 </script>
 
 <div class="container-fluid" id="reg_place">
     <form class="formLogin">
-        {#if resultLogin?.success === false}
+        {#if resultForgot?.success === false }
             <div class="alert alert-danger" role="alert">
-                {resultLogin.message}
+                {resultForgot?.message}
+            </div>
+        {:else if resultForgot?.success === true}
+            <div class="alert alert-success" role="alert">
+                {resultForgot?.message}
             </div>
         {/if}
         <div id="register">
@@ -99,6 +118,53 @@
                         Change Password
                     </button>
                 </div>
+            {:else}
+                {#if login}
+                <div id="login" transition:slide={{ duration: login ? 1200 : 600 }}>
+                    <div class="mb-3">
+                        <label for="emailInput" class="form-label">Username or Email:</label>
+                        <input type="email" bind:value={email} class="form-control" id="emailInput" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">Personal info is saved in a Secure RLS database</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="passwordInput" class="form-label">Password:</label>
+                        <input type="password" bind:value={password} class="form-control" id="passwordInput" aria-describedby="passwordHelp">
+                        <div id="passwordHelp" class="form-text">DO NOT share your password! We NEVER ask for it!</div>
+                        <a href="#" onclick={()=> {forgot = !forgot; login = !login}} aria-label="forgot">Forgot my password</a>
+
+                    </div>
+                    <div class="mb-3 d-flex align-items-end">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                id="rememberMe" bind:checked={rememberMe}>
+                            <label class="form-check-label" for="rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+                        <button type="button" class="btn btn-primary ms-auto"
+                            onclick={() => handleLogin()}>
+                            Sign In
+                        </button>
+                    </div>
+                </div>
+                {/if}
+                {#if forgot}
+                <div id="forgot" transition:slide={{ duration: forgot ? 1200 : 600 }}>
+                    <div class="mb-3">
+                        <label for="emailInput" class="form-label">Username or Email:</label>
+                        <input type="email" bind:value={email} class="form-control" id="emailInput" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">Personal info is saved in a Secure RLS database</div>
+                    </div>
+                    <div class="mb-3 d-flex align-items-end">
+                        <button type="button" class="btn btn-primary ms-auto"
+                            onclick={() => handleForgot()}
+                            disabled={!email}>
+                            Forgot Password
+                        </button>
+                    </div>
+                    <a href="#" onclick={()=> {forgot = !forgot;login = !login}} aria-label="login">Remember? Back to Log in!</a>
+                </div>
+                {/if}
             {/if}
         </div>
     </form>

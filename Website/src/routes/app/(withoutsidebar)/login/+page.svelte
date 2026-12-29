@@ -78,11 +78,6 @@
     async function handleRegister() {
         const result = await signUpUser(email, password,displayName);
 
-        if (!result.success) {
-            errorMessage = result.message;
-            return;
-        }
-
         if (result.confirmed) {
             await goto('/app');
             return;
@@ -93,13 +88,6 @@
 
     async function handleForgot(){
         resultForgot = await sendResetLink(email);
-
-        if(!resultForgot.success){
-            errorMessage = resultForgot.message;
-            return
-        }
-        
-        console.log(resultForgot?.message);
     }
 
     async function handleConfirmation() {

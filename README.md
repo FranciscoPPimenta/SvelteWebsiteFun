@@ -23,7 +23,7 @@ In the future I'll be also making an APP for this website.
 
 # Games
 
-For now I only have tabs for games like:
+For now I am thinking of only having tabs for games like:
 
 - League of Legengs❌
 - Attack on Titan 2❌
