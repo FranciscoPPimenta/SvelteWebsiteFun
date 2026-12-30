@@ -1,0 +1,173 @@
+@media (min-width: 769px) {
+    #wrapper {
+        display: flex;
+        align-items: flex-start;
+        min-height: 100vh;
+        width: 100%;
+    }
+
+    .main-wrapper {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .account-container {
+        display: grid;
+        grid-template-columns: minmax(0, 25fr) minmax(0, 75fr);
+        gap: 2rem;
+        flex: 1;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        min-height: 100dvh;
+        padding: 2rem;
+        box-sizing: border-box;
+    }
+
+    /* LEFT COLUMN */
+
+    .profile-column {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 2.5rem;
+        min-width: 0;
+    }
+
+    /* PROFILE PICTURE */
+
+    .profile-picture-container {
+        position: relative;
+        width: min(250px, 85%);
+        aspect-ratio: 1;
+        margin-top: 1rem;
+    }
+
+    .profile-picture {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #fff;
+        background-color: #e9ecef;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* CHANGE PICTURE BUTTON */
+
+    .change-picture {
+        position: absolute;
+        bottom: 3%;
+        right: 3%;
+        width: 54px;
+        height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 4px solid white;
+        background-color: #4e73df;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        transition: background-color 0.2s ease,
+                    transform 0.2s ease;
+    }
+
+    .change-picture:hover {
+        background-color: #224abe;
+        transform: scale(1.1);
+    }
+
+    /* ACCOUNT INFORMATION */
+
+    .profile-info {
+        width: 90%;
+        padding: 2rem;
+        background-color: white;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid #e3e6f0;
+    }
+
+    .profile-info h3 {
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-info p {
+        font-weight: 500;
+    }
+
+    .user-status {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #1cc88a;
+        font-weight: 500;
+    }
+
+    .status-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: #1cc88a;
+    }
+
+    /* RIGHT COLUMN */
+
+    .account-content {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        min-width: 0;
+        padding: 2rem;
+        background-color: white;
+        border-radius: 12px;
+        border: 1px solid #e3e6f0;
+    }
+
+    .account-content h3 {
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* FRIENDS AND FAVOURITE GAMES */
+
+    .account-section {
+        flex: 1;
+        min-height: 200px;
+        padding: 1.5rem;
+        border: 1px solid #e3e6f0;
+        border-radius: 10px;
+        background-color: #f8f9fc;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .section-header h5 {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .section-header i {
+        margin-right: 8px;
+        color: #4e73df;
+    }
+
+    .friends-list,
+    .favourite-games {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}

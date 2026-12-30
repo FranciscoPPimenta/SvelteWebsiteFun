@@ -60,8 +60,9 @@ export async function logoutUser() {
 export async function isLoggedIn() {
     const { data: { session } } = await supabase.auth.getSession();
 
-    return !!session;
+    return { session: !!session, user: session?.user ?? null};
 }
+
 
 /**
  * @param {string} email

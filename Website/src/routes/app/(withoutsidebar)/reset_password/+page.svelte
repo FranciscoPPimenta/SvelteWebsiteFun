@@ -62,8 +62,7 @@
     }
 
     async function handleForgot(){
-        resultForgot = await sendResetLink(email);
-        
+        resultForgot = await sendResetLink(email);   
     }
 
 </script>

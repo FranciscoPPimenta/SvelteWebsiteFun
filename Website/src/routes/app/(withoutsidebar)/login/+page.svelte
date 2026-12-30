@@ -6,12 +6,13 @@
     import { supabase } from '#lib/supabaseClient.js';
     import { goto } from '$app/navigation';
     import { slide } from 'svelte/transition';
+    import type { User } from '@supabase/supabase-js';
 
     let login = $state(true);
     let register = $state(false);
     let forgot = $state(false);
     let rememberMe = $state(false);
-    let loggedIn = $state(false);
+    let loggedIn = $state<{ session: boolean; user: User | null } | null>(null);
     let email = $state(''), password = $state(''),displayName = $state('');
     let errorMessage = $state("");
     let resultLogin = $state<{ success: boolean; message: string } | null>(null);
@@ -67,6 +68,10 @@
 
     async function checkLogin() {
         loggedIn = await isLoggedIn();
+
+        if (loggedIn.session) {
+            await goto('/app/account');
+        }
     }
 
     async function handleLogin() {
@@ -77,6 +82,12 @@
 
     async function handleRegister() {
         const result = await signUpUser(email, password,displayName);
+        console.log(result.message);
+
+        if (!result.success) {
+            errorMessage = result.message;
+            return;
+        }
 
         if (result.confirmed) {
             await goto('/app');
@@ -84,6 +95,8 @@
         }
 
         waitingConfirmation = true;
+        console.log(errorMessage);
+        return;
     }
 
     async function handleForgot(){
@@ -150,27 +163,55 @@
         {#if register}
         <div id="register" transition:slide={{ duration: register ? 1200 : 600 }}>
             {#if waitingConfirmation}
-                <input
-                    type="text"
-                    class="form-control mb-3"
-                    placeholder="Verification code"
-                    inputmode="numeric"
-                    autocomplete="one-time-code"
-                    bind:value={code}
-                />
-                {#if errorMessage}
-                    <div class="alert alert-danger">
-                        {errorMessage}
+                <div class="verification-container">
+                    <div class="verification-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
                     </div>
-                {/if}
 
-                <button
-                    class="btn btn-primary"
-                    onclick={handleConfirmation}
-                    disabled={!email || !code}
-                >
-                    Confirm account
-                </button>
+                    <h2>Verify your email</h2>
+
+                    <p class="verification-description">
+                        Enter the 8-digit verification code sent to
+                        <strong>{email}</strong>
+                    </p>
+
+                    <div class="otp-container">
+                        <input
+                            class="otp-input"
+                            type="text"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            maxlength="8"
+                            aria-label="8-digit verification code"
+                            bind:value={code}
+                            oninput={() => {
+                                code = code.replace(/\D/g, '').slice(0, 8);
+                            }}
+
+                        />
+
+                        <div class="otp-boxes" aria-hidden="true">
+                            {#each Array(8) as _, i}
+                                <div
+                                    class="otp-box"
+                                    class:filled={code.length > i}
+                                    class:active={code.length === i}
+                                >
+                                    {code[i] || ''}
+                                </div>
+                            {/each}
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary w-100 mt-4"
+                        onclick={handleConfirmation}
+                        disabled={!email || code.length !== 8}
+                    >
+                        Verify Email
+                    </button>
+                </div>
             {:else}
                 <div class="mb-3">
                     <label for="emailInput" class="form-label">Email:</label>

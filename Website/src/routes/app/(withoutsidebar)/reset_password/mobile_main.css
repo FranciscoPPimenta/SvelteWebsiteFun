@@ -9,6 +9,9 @@
         justify-content: center;
         align-items: center;
         min-height: 100dvh;
+        background: url("/imgs/wuther.png");
+        background-size: auto 110%;
+        background-position: 0% 0%;
     }
 
     .formLogin{

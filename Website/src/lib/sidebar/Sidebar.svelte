@@ -6,8 +6,8 @@
   import { onMount } from 'svelte';
   import { isLoggedIn, logoutUser } from '#lib/auth.js';
   import { goto } from '$app/navigation';
+  import type { User } from "@supabase/supabase-js";
 
-  let loggedIn = $state(false);
   
   let { data } = $props();
   let toggled = $state(false);
@@ -15,6 +15,8 @@
   let toolsOpen = $state(false);
   let mobile = $state(false);
   let accountOpen = $state(false);
+  let loggedIn = $state<{ session: boolean; user: User | null } | null>(null);
+
 
   onMount(async()=>{
     mobile = window.innerWidth <= 768;
@@ -124,7 +126,7 @@
           <div id="collapseAccount" class="sidebar-submenu account" transition:slide={{duration:toggled?0:300}}>
             <div class="collapse-inner">
               <h2 class="collapse-header">Account</h2>
-              {#if !loggedIn}
+              {#if !loggedIn?.session}
                 <a class="collapse-item" href="/app/login">
                   <i class="fa-solid fa-user"></i>
                   {#if mobile } Login {:else} {#if toggled} Login {:else} Login/SignUp {/if} {/if}
@@ -143,7 +145,7 @@
                       event.preventDefault();
 
                       if (await logoutUser()) {
-                          loggedIn = false;
+                          loggedIn = { session: false , user: null};
                           accountOpen = false;
                           await goto('/app/login');
                       }
